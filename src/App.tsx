@@ -1,11 +1,109 @@
 import { useState } from 'react'
 import './App.css'
 
+const LinkedInIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.6 4.78 5.98V21h-4v-5.4c0-1.3-.02-2.98-1.83-2.98-1.83 0-2.1 1.4-2.1 2.88V21h-4V9Z" />
+  </svg>
+)
+const InstagramIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="1" />
+  </svg>
+)
+const FacebookIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.6c0-.93.26-1.56 1.6-1.56H16.8V3.14C16.53 3.1 15.6 3 14.5 3c-2.3 0-3.9 1.4-3.9 4v2.8H8v3.2h2.6v8h2.9Z" />
+  </svg>
+)
+const PhoneIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8Z" />
+  </svg>
+)
+const PinIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" />
+    <circle cx="12" cy="9.5" r="2.4" />
+  </svg>
+)
+
+type Service = {
+  title: string
+  icon: string
+  tone: 'navy' | 'amber' | 'teal'
+  price: string
+  desc: string
+  includes: string[]
+  jobKey?: string
+  tel?: boolean
+  tag?: string
+}
+
+const services: Service[] = [
+  {
+    title: 'Panel Upgrades',
+    icon: '▦',
+    tone: 'navy',
+    tag: 'Most requested',
+    price: 'From $720',
+    desc: 'Safely increase capacity for modern appliances, EVs, and smart-home devices.',
+    includes: ['Load calculation & code check', 'New breaker panel, labeled'],
+    jobKey: 'Panel upgrade',
+  },
+  {
+    title: 'EV Charger Installation',
+    icon: '⚡',
+    tone: 'amber',
+    price: 'From $560',
+    desc: 'Level 2 wallbox installs, permit-ready and fully inspected.',
+    includes: ['Dedicated circuit & permit filed', 'Works with all major EV brands'],
+    jobKey: 'EV wallbox',
+  },
+  {
+    title: 'Smart Lighting & Automation',
+    icon: '◐',
+    tone: 'teal',
+    price: 'From $340',
+    desc: 'Switches, dimmers, and app control, wired in properly.',
+    includes: ['Dimmers, switches & app setup', 'Uses your existing fixtures'],
+    jobKey: 'Smart lighting',
+  },
+  {
+    title: 'Full Home Rewiring',
+    icon: '⌂',
+    tone: 'navy',
+    price: 'From $2,600',
+    desc: 'Replace outdated or unsafe wiring to meet current electrical code.',
+    includes: ['Room-by-room replacement plan', 'Drywall-safe, minimal mess'],
+    jobKey: 'Full rewiring',
+  },
+  {
+    title: 'Emergency Repairs',
+    icon: '↯',
+    tone: 'amber',
+    tag: '24/7',
+    price: '24/7 dispatch',
+    desc: 'Outages, sparks, or a tripped breaker — a technician reaches you fast.',
+    includes: ['Tripped breakers & outages', 'Sparking outlets, burning smell'],
+    tel: true,
+  },
+  {
+    title: 'Safety Inspections',
+    icon: '⌕',
+    tone: 'teal',
+    price: 'From $180',
+    desc: 'Full panel and wiring audit with a written report.',
+    includes: ['40-point panel & wiring check', 'Written report with photos'],
+  },
+]
+
 function App() {
   const [property, setProperty] = useState('Residential')
   const [job, setJob] = useState('Panel upgrade')
   const [urgency, setUrgency] = useState('This week')
-  const [selectedRoom, setSelectedRoom] = useState('Main panel')
   const [bookingOpen, setBookingOpen] = useState(false)
 
   const prices: Record<string, number> = { Residential: 480, Commercial: 950, Industrial: 1800 }
@@ -13,37 +111,252 @@ function App() {
   const urgencyAdd = urgency === 'Emergency now' ? 240 : urgency === 'Tomorrow' ? 80 : 0
   const estimate = prices[property] + jobPrices[job] + urgencyAdd
   const upperEstimate = Math.round(estimate * 1.35)
-  const rooms: Record<string, { title: string; detail: string; icon: string }> = {
-    'Main panel': { title: 'Main panel', detail: 'Surge protection + load balancing', icon: '▦' },
-    'Living room': { title: 'Living room', detail: 'Smart lighting & socket audit', icon: '⌂' },
-    Garage: { title: 'Garage', detail: 'EV-ready 40A circuit', icon: '▤' },
+
+  const goToEstimator = (jobKey?: string) => {
+    if (jobKey && jobKey in jobPrices) setJob(jobKey)
+    document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
     <main>
-      <div className="topline"><span className="pulse"></span> 3 technicians available in your area <span className="topline-divider">|</span> Dispatch average <strong>22 min</strong></div>
+      <div className="topline">
+        <span className="pulse"></span> 3 technicians available in your area
+        <span className="topline-divider">|</span>
+        Average arrival <strong>22 min</strong>
+      </div>
+
       <header className="nav shell">
         <a className="brand" href="#top"><span className="brand-mark">V</span><span>VOLTCRAFT<small>ENGINEERING</small></span></a>
-        <nav><a href="#services">Services</a><a href="#estimator">Estimator</a><a href="#standards">Standards</a></nav>
-        <div className="nav-actions"><a className="phone" href="tel:+18005550144">↗ <span>24/7 EMERGENCY</span> 1 (800) 555-0144</a><button className="primary compact" onClick={() => setBookingOpen(true)}>Book an engineer <span>→</span></button></div>
+        <nav>
+          <a href="#services">Services</a>
+          <a href="#estimator">Get a price</a>
+          <a href="#standards">Why us</a>
+        </nav>
+        <div className="nav-actions">
+          <a className="phone" href="tel:+18005550144">24/7 emergency: <strong>1 (800) 555-0144</strong></a>
+          <button className="primary compact" onClick={() => setBookingOpen(true)}>Book a technician <span>→</span></button>
+        </div>
       </header>
 
       <section className="hero shell" id="top">
-        <div className="hero-copy"><p className="eyebrow"><span className="amber-line"></span> SMART POWER, BUILT RIGHT</p><h1>Precision electrical<br /><em>engineering.</em></h1><p className="hero-text">From a flickering light to a full commercial fit-out, our licensed engineers make power feel simple.</p><div className="hero-actions"><button className="primary" onClick={() => setBookingOpen(true)}>Book an engineer <span>→</span></button><a className="text-link" href="#estimator">Get a quick estimate <span>↘</span></a></div><div className="trust-row"><div><strong>4.9<span>/5</span></strong><small>CLIENT RATING</small></div><div><strong>18<span>yr</span></strong><small>FIELD EXPERIENCE</small></div><div><strong>2M<span>$</span></strong><small>LIABILITY COVER</small></div></div></div>
-        <div className="hero-diagnostic"><div className="diagnostic-head"><span>LIVE SYSTEM DIAGNOSTIC</span><span className="green">● ONLINE</span></div><div className="circuit-board"><div className="board-label label-a">LOAD / 08.4 kW</div><div className="board-label label-b">PHASE / STABLE</div><div className="board-node node-1">↯</div><div className="board-node node-2">⌁</div><div className="board-node node-3">+</div><div className="circuit-lines line-one"></div><div className="circuit-lines line-two"></div><div className="circuit-lines line-three"></div><div className="board-center"><span>V</span><small>VOLTCRAFT<br />CORE</small></div><div className="board-readout"><span className="readout-dot"></span><div><strong>GRID CONNECTION</strong><small>Nominal · 240V / 60Hz</small></div></div></div><div className="diagnostic-foot"><span>System scan complete</span><strong>98.6% <small>efficiency</small></strong></div></div>
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="amber-line"></span> LICENSED & INSURED ELECTRICIANS</p>
+          <h1>Electrical work, <em>done right</em> the first time.</h1>
+          <p className="hero-text">Panel upgrades, EV chargers, rewiring, and emergency repairs — book a licensed technician and get an upfront price before we show up.</p>
+          <div className="hero-actions">
+            <button className="primary" onClick={() => setBookingOpen(true)}>Book a technician <span>→</span></button>
+            <a className="text-link" href="#estimator">See pricing <span>↘</span></a>
+          </div>
+          <div className="trust-row">
+            <div><strong>4.9<span>/5</span></strong><small>CLIENT RATING</small></div>
+            <div><strong>18<span>yr</span></strong><small>FIELD EXPERIENCE</small></div>
+            <div><strong>2M<span>$</span></strong><small>LIABILITY COVER</small></div>
+          </div>
+        </div>
+
+        <div className="hero-quickbook">
+          <div className="quickbook-head">Need help now?</div>
+          <button className="quickbook-row quickbook-emergency" onClick={() => { setUrgency('Emergency now'); setBookingOpen(true) }}>
+            <span className="quickbook-icon">↯</span>
+            <div><strong>Emergency dispatch</strong><small>Average arrival 22 min</small></div>
+            <span className="quickbook-arrow">→</span>
+          </button>
+          <button className="quickbook-row" onClick={() => goToEstimator()}>
+            <span className="quickbook-icon">◷</span>
+            <div><strong>Book a technician</strong><small>Next available slot: tomorrow</small></div>
+            <span className="quickbook-arrow">→</span>
+          </button>
+          <button className="quickbook-row" onClick={() => goToEstimator()}>
+            <span className="quickbook-icon">$</span>
+            <div><strong>Get a free estimate</strong><small>No obligation, takes 2 minutes</small></div>
+            <span className="quickbook-arrow">→</span>
+          </button>
+          <div className="quickbook-foot"><span className="readout-dot"></span> 3 technicians available in your area today</div>
+        </div>
       </section>
 
-      <section className="issue-bar"><div className="shell issue-inner"><div><span className="issue-icon">⌕</span><strong>What's the issue?</strong><small>Tell us what you are seeing. We will point you in the right direction.</small></div><div className="issue-search"><input placeholder="e.g. EV charger, tripped breaker..." /><button onClick={() => document.getElementById('estimator')?.scrollIntoView({ behavior: 'smooth' })}>Diagnose <span>→</span></button></div></div></section>
+      <section className="journey shell">
+        <div className="journey-step">
+          <span className="journey-num">1</span>
+          <div><strong>Tell us what's wrong</strong><small>Pick a service below or describe the issue</small></div>
+        </div>
+        <span className="journey-connector">→</span>
+        <div className="journey-step">
+          <span className="journey-num">2</span>
+          <div><strong>Get an instant price range</strong><small>No obligation, takes 2 minutes</small></div>
+        </div>
+        <span className="journey-connector">→</span>
+        <div className="journey-step">
+          <span className="journey-num">3</span>
+          <div><strong>A licensed electrician arrives</strong><small>Upfront price, no hidden fees</small></div>
+        </div>
+      </section>
 
-      <section className="section shell" id="estimator"><div className="section-intro"><p className="eyebrow"><span className="amber-line"></span> TRANSPARENT BY DESIGN</p><h2>Know the scope.<br /><em>Know the range.</em></h2><p>Build a quick brief in under a minute. Every estimate includes materials, labor, and a clear timeline.</p></div><div className="estimator"><div className="step-tabs"><span className="active"><b>01</b> Property</span><span><b>02</b> Scope</span><span><b>03</b> Urgency</span></div><label>PROPERTY TYPE</label><div className="choices">{['Residential', 'Commercial', 'Industrial'].map((item) => <button key={item} className={property === item ? 'choice selected' : 'choice'} onClick={() => setProperty(item)}>{item}<span>{property === item ? '✓' : '○'}</span></button>)}</div><label>WHAT DO YOU NEED?</label><div className="choices job-choices">{Object.keys(jobPrices).map((item) => <button key={item} className={job === item ? 'choice selected' : 'choice'} onClick={() => setJob(item)}>{item}<span>{job === item ? '✓' : '○'}</span></button>)}</div><label>WHEN DO YOU NEED IT?</label><div className="choices"><button className={urgency === 'This week' ? 'choice selected' : 'choice'} onClick={() => setUrgency('This week')}>This week<span>{urgency === 'This week' ? '✓' : '○'}</span></button><button className={urgency === 'Tomorrow' ? 'choice selected' : 'choice'} onClick={() => setUrgency('Tomorrow')}>Tomorrow<span>{urgency === 'Tomorrow' ? '✓' : '○'}</span></button><button className={urgency === 'Emergency now' ? 'choice selected' : 'choice'} onClick={() => setUrgency('Emergency now')}>Emergency now<span>{urgency === 'Emergency now' ? '✓' : '○'}</span></button></div></div><aside className="estimate-card"><span className="estimate-tag">YOUR ESTIMATE</span><div className="estimate-price">${estimate.toLocaleString()} <span>– ${upperEstimate.toLocaleString()}</span></div><p>Typical range for a {property.toLowerCase()} {job.toLowerCase()}. Final quote follows an on-site diagnostic.</p><div className="estimate-meta"><span><b>◷</b> 1–2 days</span><span><b>⌁</b> Licensed crew</span></div><button className="primary full" onClick={() => setBookingOpen(true)}>Reserve a diagnostic <span>→</span></button><small>No card required · No hidden fees</small></aside></section>
+      <section className="issue-bar">
+        <div className="shell issue-inner">
+          <div>
+            <span className="issue-icon">⌕</span>
+            <strong>What's the issue?</strong>
+            <small>Tell us what you're seeing and we'll point you to the right service.</small>
+          </div>
+          <div className="issue-search">
+            <input placeholder="e.g. EV charger, tripped breaker..." />
+            <button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Find my fix <span>→</span></button>
+          </div>
+        </div>
+      </section>
 
-      <section className="schematic-section" id="services"><div className="shell schematic-layout"><div className="section-intro light"><p className="eyebrow"><span className="cyan-line"></span> FIND YOUR FIX</p><h2>Every circuit<br /><em>has a story.</em></h2><p>Explore a typical VoltCraft system. Select a zone to see what our engineers look for first.</p><div className="room-list">{Object.keys(rooms).map((room) => <button className={selectedRoom === room ? 'room selected-room' : 'room'} onClick={() => setSelectedRoom(room)} key={room}><span>{rooms[room].icon}</span><div><strong>{rooms[room].title}</strong><small>{rooms[room].detail}</small></div><b>→</b></button>)}</div></div><div className="house-wrap"><div className="house"><div className="roof"></div><div className="floor floor-top"><span className="window"></span><span className="window"></span></div><div className="floor floor-bottom"><span className="door"></span><span className="panel"><i></i><i></i><i></i></span><span className="garage-door"></span></div><div className="wire wire-a"></div><div className="wire wire-b"></div><div className="wire wire-c"></div><span className="hotspot hot-a">+</span><span className="hotspot hot-b">+</span><span className="hotspot hot-c">+</span></div><div className="selected-zone"><span>SELECTED ZONE</span><strong>{rooms[selectedRoom].title}</strong><small>{rooms[selectedRoom].detail}</small></div></div></div></section>
+      <section className="services-section shell" id="services">
+        <div className="section-intro">
+          <p className="eyebrow"><span className="amber-line"></span> WHAT WE FIX</p>
+          <h2>Services built around <em>your problem.</em></h2>
+          <p>Tell us what's wrong, or what you're planning, and a licensed electrician who's handled it before takes it from there.</p>
+        </div>
+        <div className="services-grid">
+          {services.map((service) => (
+            <div className={`service-card tone-${service.tone}`} key={service.title}>
+              {service.tag && <span className="service-tag">{service.tag}</span>}
+              <span className="service-icon">{service.icon}</span>
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+              <ul className="service-includes">
+                {service.includes.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <div className="service-foot">
+                <span className="service-price">{service.price}</span>
+                {service.tel ? (
+                  <a className="service-cta" href="tel:+18005550144">Call now <span>→</span></a>
+                ) : (
+                  <button className="service-cta" onClick={() => goToEstimator(service.jobKey)}>Get a quote <span>→</span></button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <section className="standards shell" id="standards"><div className="standards-heading"><p className="eyebrow"><span className="amber-line"></span> THE VOLTCRAFT STANDARD</p><h2>Power with<br /><em>peace of mind.</em></h2></div><div className="badges"><div className="badge"><span>✦</span><strong>MASTER<br />ELECTRICIANS</strong><small>Certified & background checked</small></div><div className="badge"><span>⌁</span><strong>LOCAL GRID<br />COMPLIANT</strong><small>Up to current code, always</small></div><div className="badge"><span>$</span><strong>$2M LIABILITY<br />COVERAGE</strong><small>Protection for your property</small></div><div className="badge"><span>✓</span><strong>UPFRONT<br />PRICING</strong><small>Zero hidden fees, ever</small></div></div></section>
+      <section className="section shell" id="estimator">
+        <div className="section-intro">
+          <p className="eyebrow"><span className="amber-line"></span> TRANSPARENT BY DESIGN</p>
+          <h2>Know the scope. <em>Know the range.</em></h2>
+          <p>Build a quick brief in under a minute. Every estimate includes materials, labor, and a clear timeline.</p>
+        </div>
+        <div className="estimator">
+          <div className="step-tabs"><span className="active"><b>01</b> Property</span><span><b>02</b> Scope</span><span><b>03</b> Urgency</span></div>
+          <label>Property type</label>
+          <div className="choices">
+            {['Residential', 'Commercial', 'Industrial'].map((item) => (
+              <button key={item} className={property === item ? 'choice selected' : 'choice'} onClick={() => setProperty(item)}>{item}<span>{property === item ? '✓' : '○'}</span></button>
+            ))}
+          </div>
+          <label>What do you need?</label>
+          <div className="choices job-choices">
+            {Object.keys(jobPrices).map((item) => (
+              <button key={item} className={job === item ? 'choice selected' : 'choice'} onClick={() => setJob(item)}>{item}<span>{job === item ? '✓' : '○'}</span></button>
+            ))}
+          </div>
+          <label>When do you need it?</label>
+          <div className="choices">
+            <button className={urgency === 'This week' ? 'choice selected' : 'choice'} onClick={() => setUrgency('This week')}>This week<span>{urgency === 'This week' ? '✓' : '○'}</span></button>
+            <button className={urgency === 'Tomorrow' ? 'choice selected' : 'choice'} onClick={() => setUrgency('Tomorrow')}>Tomorrow<span>{urgency === 'Tomorrow' ? '✓' : '○'}</span></button>
+            <button className={urgency === 'Emergency now' ? 'choice selected' : 'choice'} onClick={() => setUrgency('Emergency now')}>Emergency now<span>{urgency === 'Emergency now' ? '✓' : '○'}</span></button>
+          </div>
+        </div>
+        <aside className="estimate-card">
+          <span className="estimate-tag">Your estimate</span>
+          <div className="estimate-price">${estimate.toLocaleString()} <span>– ${upperEstimate.toLocaleString()}</span></div>
+          <p>Typical range for a {property.toLowerCase()} {job.toLowerCase()}. Final quote follows an on-site diagnostic.</p>
+          <div className="estimate-meta"><span><b>◷</b> 1–2 days</span><span><b>⌁</b> Licensed crew</span></div>
+          <button className="primary full" onClick={() => setBookingOpen(true)}>Reserve a diagnostic <span>→</span></button>
+          <small>No card required · No hidden fees</small>
+        </aside>
+      </section>
 
-      <footer className="footer"><div className="footer-main shell"><div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark">V</span><span>VOLTCRAFT<small>ENGINEERING</small></span></a><p>Engineered for the way you live.<br />Power systems built for what comes next.</p><a className="footer-email" href="mailto:hello@voltcraft.engineering">hello@voltcraft.engineering</a></div><div className="footer-column"><strong>EXPLORE</strong><a href="#services">Services</a><a href="#estimator">Estimator</a><a href="#standards">Our standard</a><a href="#top">About VoltCraft</a></div><div className="footer-column"><strong>SERVICES</strong><a href="#estimator">Panel upgrades</a><a href="#estimator">EV charging</a><a href="#estimator">Smart lighting</a><a href="#estimator">Emergency repair</a></div><div className="footer-connect"><strong>STAY CONNECTED</strong><p>Follow the team and see what we are building.</p><div className="social-links"><a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a><a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a><a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">f</a><a href="tel:+18005550144" aria-label="Call VoltCraft">tel</a></div><a className="footer-phone" href="tel:+18005550144">1 (800) 555-0144 <span>24/7 dispatch</span></a></div></div><div className="footer-bottom shell"><span>LIC. #EC-28419 · Bonded & insured</span><span>Serving the greater metro area</span><span>© 2024 VoltCraft Engineering</span></div></footer>
-      <div className="rapid-dock"><span className="dock-live"><i></i> DISPATCH HUB</span><a href="https://wa.me/18005550144" aria-label="WhatsApp dispatch">◉</a><a href="tel:+18005550144" aria-label="Call emergency hotline">⌕</a><button onClick={() => setBookingOpen(true)} aria-label="Book appointment">+</button></div>
-      {bookingOpen && <div className="modal-backdrop" onClick={() => setBookingOpen(false)}><div className="booking-modal" onClick={(event) => event.stopPropagation()}><button className="close" onClick={() => setBookingOpen(false)}>×</button><p className="eyebrow"><span className="amber-line"></span> FAST TRACK</p><h2>Book your<br /><em>diagnostic.</em></h2><p>Tell us where to send the crew. We will confirm a 30-minute arrival window by text.</p><input placeholder="Your name" /><input placeholder="Mobile number" /><input placeholder="Service address" /><button className="primary full" onClick={() => setBookingOpen(false)}>Request my slot <span>→</span></button></div></div>}
+      <section className="standards shell" id="standards">
+        <div className="standards-heading">
+          <p className="eyebrow"><span className="amber-line"></span> THE VOLTCRAFT STANDARD</p>
+          <h2>Power with <em>peace of mind.</em></h2>
+        </div>
+        <div className="badges">
+          <div className="badge"><span>✦</span><strong>Master electricians</strong><small>Certified & background checked</small></div>
+          <div className="badge"><span>⌁</span><strong>Local grid compliant</strong><small>Up to current code, always</small></div>
+          <div className="badge"><span>$</span><strong>$2M liability coverage</strong><small>Protection for your property</small></div>
+          <div className="badge"><span>✓</span><strong>Upfront pricing</strong><small>Zero hidden fees, ever</small></div>
+        </div>
+      </section>
+
+      <section className="location-highlight shell">
+        <a className="location-card" href="https://maps.google.com/?q=1200+Main+St" target="_blank" rel="noreferrer">
+          <span className="location-icon"><PinIcon /></span>
+          <span className="location-text">
+            <strong>1200 Main St, Suite 4</strong>
+            <small>· Free callout within 30 km</small>
+          </span>
+          <span className="location-arrow">→</span>
+        </a>
+      </section>
+
+      <footer className="footer">
+        <div className="footer-main shell">
+          <div className="footer-brand">
+            <a className="brand" href="#top"><span className="brand-mark">V</span><span>VOLTCRAFT<small>ENGINEERING</small></span></a>
+            <p>Engineered for the way you live.<br />Power systems built for what comes next.</p>
+            <a className="footer-email" href="mailto:hello@voltcraft.engineering">hello@voltcraft.engineering</a>
+          </div>
+          <div className="footer-column">
+            <strong>Explore</strong>
+            <a href="#services">Services</a>
+            <a href="#estimator">Get a price</a>
+            <a href="#standards">Why us</a>
+            <a href="#top">About VoltCraft</a>
+          </div>
+          <div className="footer-column">
+            <strong>Services</strong>
+            <a href="#services">Panel upgrades</a>
+            <a href="#services">EV charging</a>
+            <a href="#services">Smart lighting</a>
+            <a href="#services">Emergency repair</a>
+          </div>
+          <div className="footer-connect">
+            <strong>Stay connected</strong>
+            <p>Follow the team and see what we are building.</p>
+            <div className="social-links">
+              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
+              <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon /></a>
+              <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookIcon /></a>
+              <a href="tel:+18005550144" aria-label="Call VoltCraft"><PhoneIcon /></a>
+            </div>
+            <a className="footer-phone" href="tel:+18005550144">1 (800) 555-0144 <span>24/7 dispatch</span></a>
+          </div>
+        </div>
+        <div className="footer-bottom shell">
+          <span>LIC. #EC-28419 · Bonded & insured</span>
+          <span>Serving within 30 km of downtown</span>
+          <span>© {new Date().getFullYear()} VoltCraft Engineering</span>
+        </div>
+      </footer>
+
+      <div className="rapid-dock">
+        <span className="dock-live"><i></i> Dispatch hub</span>
+        <a href="https://wa.me/18005550144" aria-label="WhatsApp dispatch">◉</a>
+        <a href="tel:+18005550144" aria-label="Call emergency hotline">⌕</a>
+        <button onClick={() => setBookingOpen(true)} aria-label="Book appointment">+</button>
+      </div>
+
+      {bookingOpen && (
+        <div className="modal-backdrop" onClick={() => setBookingOpen(false)}>
+          <div className="booking-modal" onClick={(event) => event.stopPropagation()}>
+            <button className="close" onClick={() => setBookingOpen(false)}>×</button>
+            <p className="eyebrow"><span className="amber-line"></span> FAST TRACK</p>
+            <h2>Book your <em>diagnostic.</em></h2>
+            <p>Tell us where to send the crew. We will confirm a 30-minute arrival window by text.</p>
+            <input placeholder="Your name" />
+            <input placeholder="Mobile number" />
+            <input placeholder="Service address" />
+            <button className="primary full" onClick={() => setBookingOpen(false)}>Request my slot <span>→</span></button>
+          </div>
+        </div>
+      )}
     </main>
   )
 }
