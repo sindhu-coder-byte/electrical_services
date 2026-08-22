@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactElement } from 'react'
 import './App.css'
 
 const LinkedInIcon = () => (
@@ -65,9 +65,52 @@ const HeroIllustration = () => (
   </svg>
 )
 
+const PanelBoxIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="4" y="3" width="16" height="18" rx="2" />
+    <rect x="7" y="7" width="3" height="5" rx="1" />
+    <rect x="10.5" y="7" width="3" height="5" rx="1" />
+    <rect x="14" y="7" width="3" height="5" rx="1" />
+    <line x1="7" y1="16" x2="17" y2="16" />
+  </svg>
+)
+const EVPlugIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="6" y="9" width="12" height="9" rx="2" />
+    <path d="M9 9V5M15 9V5" />
+    <path d="M9 18v1a3 3 0 0 0 6 0v-1" />
+  </svg>
+)
+const BulbIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 18h6" />
+    <path d="M10 21h4" />
+    <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" />
+  </svg>
+)
+const HouseWireIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 11 12 4l8 7" />
+    <path d="M6 10v10h12V10" />
+    <path d="M10 14l1.5 2-1.5 2 1.5 2" />
+  </svg>
+)
+const BoltIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+  </svg>
+)
+const InspectionIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="10" cy="10" r="6" />
+    <path d="m15 15 5 5" />
+    <path d="m7.5 10 1.8 1.8L13 8.2" />
+  </svg>
+)
+
 type Service = {
   title: string
-  icon: string
+  icon: () => ReactElement
   tone: 'navy' | 'amber' | 'teal'
   price: string
   desc: string
@@ -80,7 +123,7 @@ type Service = {
 const services: Service[] = [
   {
     title: 'Panel Upgrades',
-    icon: '▦',
+    icon: PanelBoxIcon,
     tone: 'navy',
     tag: 'Most requested',
     price: 'From ₹18,999',
@@ -90,7 +133,7 @@ const services: Service[] = [
   },
   {
     title: 'EV Charger Installation',
-    icon: '⚡',
+    icon: EVPlugIcon,
     tone: 'amber',
     price: 'From ₹14,499',
     desc: 'Level 2 wallbox installs, permit-ready and fully inspected.',
@@ -99,7 +142,7 @@ const services: Service[] = [
   },
   {
     title: 'Smart Lighting & Automation',
-    icon: '◐',
+    icon: BulbIcon,
     tone: 'teal',
     price: 'From ₹8,999',
     desc: 'Switches, dimmers, and app control, wired in properly.',
@@ -108,7 +151,7 @@ const services: Service[] = [
   },
   {
     title: 'Full Home Rewiring',
-    icon: '⌂',
+    icon: HouseWireIcon,
     tone: 'navy',
     price: 'From ₹65,000',
     desc: 'Replace outdated or unsafe wiring to meet current electrical code.',
@@ -117,7 +160,7 @@ const services: Service[] = [
   },
   {
     title: 'Emergency Repairs',
-    icon: '↯',
+    icon: BoltIcon,
     tone: 'amber',
     tag: '24/7',
     price: '24/7 dispatch',
@@ -127,7 +170,7 @@ const services: Service[] = [
   },
   {
     title: 'Safety Inspections',
-    icon: '⌕',
+    icon: InspectionIcon,
     tone: 'teal',
     price: 'From ₹2,499',
     desc: 'Full panel and wiring audit with a written report.',
@@ -182,27 +225,10 @@ function App() {
             <button className="primary" onClick={() => setBookingOpen(true)}>Book a technician <span>→</span></button>
             <a className="text-link" href="#estimator">See pricing <span>↘</span></a>
           </div>
-          <HeroIllustration />
         </div>
 
-        <div className="hero-quickbook">
-          <div className="quickbook-head">Need help now?</div>
-          <button className="quickbook-row quickbook-emergency" onClick={() => { setUrgency('Emergency now'); setBookingOpen(true) }}>
-            <span className="quickbook-icon">↯</span>
-            <div><strong>Emergency dispatch</strong><small>Average arrival 22 min</small></div>
-            <span className="quickbook-arrow">→</span>
-          </button>
-          <button className="quickbook-row" onClick={() => goToEstimator()}>
-            <span className="quickbook-icon">◷</span>
-            <div><strong>Book a technician</strong><small>Next available slot: tomorrow</small></div>
-            <span className="quickbook-arrow">→</span>
-          </button>
-          <button className="quickbook-row" onClick={() => goToEstimator()}>
-            <span className="quickbook-icon">₹</span>
-            <div><strong>Get a free estimate</strong><small>No obligation, takes 2 minutes</small></div>
-            <span className="quickbook-arrow">→</span>
-          </button>
-          <div className="quickbook-foot"><span className="readout-dot"></span> 3 technicians available in your area today</div>
+        <div className="hero-visual">
+          <HeroIllustration />
         </div>
       </section>
 
@@ -247,7 +273,7 @@ function App() {
           {services.map((service) => (
             <div className={`service-card tone-${service.tone}`} key={service.title}>
               {service.tag && <span className="service-tag">{service.tag}</span>}
-              <span className="service-icon">{service.icon}</span>
+              <span className="service-icon"><service.icon /></span>
               <h3>{service.title}</h3>
               <p>{service.desc}</p>
               <ul className="service-includes">
