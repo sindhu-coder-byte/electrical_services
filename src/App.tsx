@@ -29,6 +29,41 @@ const PinIcon = () => (
     <circle cx="12" cy="9.5" r="2.4" />
   </svg>
 )
+const LogoMark = () => (
+  <svg width="31" height="31" viewBox="0 0 31 31" aria-hidden="true">
+    <rect width="31" height="31" fill="#1e3a8a" />
+    <path d="M9 6h6.4c3.6 0 5.7 2 5.2 5.2-.4 2.6-2.5 4.1-5.3 4.1h-2.6V25H9V6Zm3.7 6.5h2.3c1.6 0 2.5-.7 2.5-2.1 0-1.4-.9-2-2.5-2h-2.3v4.1Z" fill="#fff" />
+    <path d="M22.5 6 19 15.5h2.3L19.5 21l5-8.3h-2.4L24.5 6h-2Z" fill="#f59e0b" />
+  </svg>
+)
+const HeroIllustration = () => (
+  <svg viewBox="0 0 420 340" role="img" aria-labelledby="heroIllTitle" className="hero-illustration">
+    <title id="heroIllTitle">Electrician servicing a home switchboard panel</title>
+    <rect x="0" y="280" width="420" height="6" fill="#dbe3ec" />
+    <rect x="120" y="60" width="150" height="220" rx="10" fill="#0f172a" />
+    <rect x="136" y="78" width="118" height="60" rx="4" fill="#1e3a8a" />
+    <circle cx="165" cy="108" r="12" fill="#f59e0b" />
+    <circle cx="205" cy="108" r="12" fill="#fff" opacity=".85" />
+    <rect x="136" y="150" width="30" height="40" rx="3" fill="#f59e0b" />
+    <rect x="172" y="150" width="30" height="40" rx="3" fill="#334155" />
+    <rect x="208" y="150" width="30" height="40" rx="3" fill="#f59e0b" />
+    <rect x="136" y="200" width="118" height="10" rx="3" fill="#334155" />
+    <rect x="136" y="218" width="80" height="10" rx="3" fill="#334155" />
+    <path d="M245 20 232 55h12l-9 30 26-40h-13l9-25Z" fill="#f59e0b" />
+    <circle cx="80" cy="230" r="46" fill="#fff7e6" />
+    <path d="M63 250c4-22 10-34 17-34s13 12 17 34" stroke="#b45309" strokeWidth="4" strokeLinecap="round" fill="none" />
+    <circle cx="80" cy="205" r="9" fill="#b45309" />
+    <rect x="60" y="252" width="40" height="10" rx="4" fill="#1e3a8a" />
+    <g stroke="#94a3b8" strokeWidth="2" strokeDasharray="4 5">
+      <path d="M120 130H86" />
+      <path d="M120 190H92" />
+    </g>
+    <circle cx="340" cy="70" r="30" fill="#e2f3f1" />
+    <path d="M330 70l7 7 14-16" stroke="#0f766e" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <rect x="24" y="20" width="70" height="18" rx="9" fill="#fff" stroke="#f3d49a" />
+    <circle cx="36" cy="29" r="4" fill="#f59e0b" />
+  </svg>
+)
 
 type Service = {
   title: string
@@ -48,7 +83,7 @@ const services: Service[] = [
     icon: '▦',
     tone: 'navy',
     tag: 'Most requested',
-    price: 'From $720',
+    price: 'From ₹18,999',
     desc: 'Safely increase capacity for modern appliances, EVs, and smart-home devices.',
     includes: ['Load calculation & code check', 'New breaker panel, labeled'],
     jobKey: 'Panel upgrade',
@@ -57,7 +92,7 @@ const services: Service[] = [
     title: 'EV Charger Installation',
     icon: '⚡',
     tone: 'amber',
-    price: 'From $560',
+    price: 'From ₹14,499',
     desc: 'Level 2 wallbox installs, permit-ready and fully inspected.',
     includes: ['Dedicated circuit & permit filed', 'Works with all major EV brands'],
     jobKey: 'EV wallbox',
@@ -66,7 +101,7 @@ const services: Service[] = [
     title: 'Smart Lighting & Automation',
     icon: '◐',
     tone: 'teal',
-    price: 'From $340',
+    price: 'From ₹8,999',
     desc: 'Switches, dimmers, and app control, wired in properly.',
     includes: ['Dimmers, switches & app setup', 'Uses your existing fixtures'],
     jobKey: 'Smart lighting',
@@ -75,7 +110,7 @@ const services: Service[] = [
     title: 'Full Home Rewiring',
     icon: '⌂',
     tone: 'navy',
-    price: 'From $2,600',
+    price: 'From ₹65,000',
     desc: 'Replace outdated or unsafe wiring to meet current electrical code.',
     includes: ['Room-by-room replacement plan', 'Drywall-safe, minimal mess'],
     jobKey: 'Full rewiring',
@@ -94,7 +129,7 @@ const services: Service[] = [
     title: 'Safety Inspections',
     icon: '⌕',
     tone: 'teal',
-    price: 'From $180',
+    price: 'From ₹2,499',
     desc: 'Full panel and wiring audit with a written report.',
     includes: ['40-point panel & wiring check', 'Written report with photos'],
   },
@@ -106,11 +141,11 @@ function App() {
   const [urgency, setUrgency] = useState('This week')
   const [bookingOpen, setBookingOpen] = useState(false)
 
-  const prices: Record<string, number> = { Residential: 480, Commercial: 950, Industrial: 1800 }
-  const jobPrices: Record<string, number> = { 'Panel upgrade': 720, 'EV wallbox': 560, 'Smart lighting': 340, 'Full rewiring': 2600 }
-  const urgencyAdd = urgency === 'Emergency now' ? 240 : urgency === 'Tomorrow' ? 80 : 0
+  const prices: Record<string, number> = { Residential: 0, Commercial: 6000, Industrial: 15000 }
+  const jobPrices: Record<string, number> = { 'Panel upgrade': 18999, 'EV wallbox': 14499, 'Smart lighting': 8999, 'Full rewiring': 65000 }
+  const urgencyAdd = urgency === 'Emergency now' ? 3500 : urgency === 'Tomorrow' ? 1200 : 0
   const estimate = prices[property] + jobPrices[job] + urgencyAdd
-  const upperEstimate = Math.round(estimate * 1.35)
+  const upperEstimate = Math.round(estimate * 1.35 / 100) * 100
 
   const goToEstimator = (jobKey?: string) => {
     if (jobKey && jobKey in jobPrices) setJob(jobKey)
@@ -126,14 +161,14 @@ function App() {
       </div>
 
       <header className="nav shell">
-        <a className="brand" href="#top"><span className="brand-mark">V</span><span>VOLTCRAFT<small>ENGINEERING</small></span></a>
+        <a className="brand" href="#top"><span className="brand-mark"><LogoMark /></span><span>VOLTCRAFT<small>ENGINEERING</small></span></a>
         <nav>
           <a href="#services">Services</a>
           <a href="#estimator">Get a price</a>
           <a href="#standards">Why us</a>
         </nav>
         <div className="nav-actions">
-          <a className="phone" href="tel:+18005550144">24/7 emergency: <strong>1 (800) 555-0144</strong></a>
+          <a className="phone" href="tel:18002124321">24/7 emergency: <strong>1800-212-4321</strong></a>
           <button className="primary compact" onClick={() => setBookingOpen(true)}>Book a technician <span>→</span></button>
         </div>
       </header>
@@ -142,16 +177,12 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow"><span className="amber-line"></span> LICENSED & INSURED ELECTRICIANS</p>
           <h1>Electrical work, <em>done right</em> the first time.</h1>
-          <p className="hero-text">Panel upgrades, EV chargers, rewiring, and emergency repairs — book a licensed technician and get an upfront price before we show up.</p>
+          <p className="hero-text">Panel upgrades, EV chargers, rewiring, and emergency repairs — book a licensed technician near Bengaluru and get an upfront price before we show up.</p>
           <div className="hero-actions">
             <button className="primary" onClick={() => setBookingOpen(true)}>Book a technician <span>→</span></button>
             <a className="text-link" href="#estimator">See pricing <span>↘</span></a>
           </div>
-          <div className="trust-row">
-            <div><strong>4.9<span>/5</span></strong><small>CLIENT RATING</small></div>
-            <div><strong>18<span>yr</span></strong><small>FIELD EXPERIENCE</small></div>
-            <div><strong>2M<span>$</span></strong><small>LIABILITY COVER</small></div>
-          </div>
+          <HeroIllustration />
         </div>
 
         <div className="hero-quickbook">
@@ -167,7 +198,7 @@ function App() {
             <span className="quickbook-arrow">→</span>
           </button>
           <button className="quickbook-row" onClick={() => goToEstimator()}>
-            <span className="quickbook-icon">$</span>
+            <span className="quickbook-icon">₹</span>
             <div><strong>Get a free estimate</strong><small>No obligation, takes 2 minutes</small></div>
             <span className="quickbook-arrow">→</span>
           </button>
@@ -225,7 +256,7 @@ function App() {
               <div className="service-foot">
                 <span className="service-price">{service.price}</span>
                 {service.tel ? (
-                  <a className="service-cta" href="tel:+18005550144">Call now <span>→</span></a>
+                  <a className="service-cta" href="tel:18002124321">Call now <span>→</span></a>
                 ) : (
                   <button className="service-cta" onClick={() => goToEstimator(service.jobKey)}>Get a quote <span>→</span></button>
                 )}
@@ -264,7 +295,7 @@ function App() {
         </div>
         <aside className="estimate-card">
           <span className="estimate-tag">Your estimate</span>
-          <div className="estimate-price">${estimate.toLocaleString()} <span>– ${upperEstimate.toLocaleString()}</span></div>
+          <div className="estimate-price">₹{estimate.toLocaleString('en-IN')} <span>– ₹{upperEstimate.toLocaleString('en-IN')}</span></div>
           <p>Typical range for a {property.toLowerCase()} {job.toLowerCase()}. Final quote follows an on-site diagnostic.</p>
           <div className="estimate-meta"><span><b>◷</b> 1–2 days</span><span><b>⌁</b> Licensed crew</span></div>
           <button className="primary full" onClick={() => setBookingOpen(true)}>Reserve a diagnostic <span>→</span></button>
@@ -280,16 +311,16 @@ function App() {
         <div className="badges">
           <div className="badge"><span>✦</span><strong>Master electricians</strong><small>Certified & background checked</small></div>
           <div className="badge"><span>⌁</span><strong>Local grid compliant</strong><small>Up to current code, always</small></div>
-          <div className="badge"><span>$</span><strong>$2M liability coverage</strong><small>Protection for your property</small></div>
+          <div className="badge"><span>₹</span><strong>₹2 Cr liability coverage</strong><small>Protection for your property</small></div>
           <div className="badge"><span>✓</span><strong>Upfront pricing</strong><small>Zero hidden fees, ever</small></div>
         </div>
       </section>
 
       <section className="location-highlight shell">
-        <a className="location-card" href="https://maps.google.com/?q=1200+Main+St" target="_blank" rel="noreferrer">
+        <a className="location-card" href="https://maps.google.com/?q=204+5th+Cross+Indiranagar+Bengaluru+560038" target="_blank" rel="noreferrer">
           <span className="location-icon"><PinIcon /></span>
           <span className="location-text">
-            <strong>1200 Main St, Suite 4</strong>
+            <strong>204, 5th Cross, Indiranagar, Bengaluru 560038</strong>
             <small>· Free callout within 30 km</small>
           </span>
           <span className="location-arrow">→</span>
@@ -299,9 +330,9 @@ function App() {
       <footer className="footer">
         <div className="footer-main shell">
           <div className="footer-brand">
-            <a className="brand" href="#top"><span className="brand-mark">V</span><span>VOLTCRAFT<small>ENGINEERING</small></span></a>
+            <a className="brand" href="#top"><span className="brand-mark"><LogoMark /></span><span>VOLTCRAFT<small>ENGINEERING</small></span></a>
             <p>Engineered for the way you live.<br />Power systems built for what comes next.</p>
-            <a className="footer-email" href="mailto:hello@voltcraft.engineering">hello@voltcraft.engineering</a>
+            <a className="footer-email" href="mailto:hello@voltcraft.in">hello@voltcraft.in</a>
           </div>
           <div className="footer-column">
             <strong>Explore</strong>
@@ -324,22 +355,22 @@ function App() {
               <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
               <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon /></a>
               <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookIcon /></a>
-              <a href="tel:+18005550144" aria-label="Call VoltCraft"><PhoneIcon /></a>
+              <a href="tel:18002124321" aria-label="Call VoltCraft"><PhoneIcon /></a>
             </div>
-            <a className="footer-phone" href="tel:+18005550144">1 (800) 555-0144 <span>24/7 dispatch</span></a>
+            <a className="footer-phone" href="tel:18002124321">1800-212-4321 <span>24/7 dispatch</span></a>
           </div>
         </div>
         <div className="footer-bottom shell">
-          <span>LIC. #EC-28419 · Bonded & insured</span>
-          <span>Serving within 30 km of downtown</span>
+          <span>LIC. #KA-EC-28419 · Bonded & insured</span>
+          <span>Serving Bengaluru within 30 km</span>
           <span>© {new Date().getFullYear()} VoltCraft Engineering</span>
         </div>
       </footer>
 
       <div className="rapid-dock">
         <span className="dock-live"><i></i> Dispatch hub</span>
-        <a href="https://wa.me/18005550144" aria-label="WhatsApp dispatch">◉</a>
-        <a href="tel:+18005550144" aria-label="Call emergency hotline">⌕</a>
+        <a href="https://wa.me/919876543210" aria-label="WhatsApp dispatch">◉</a>
+        <a href="tel:18002124321" aria-label="Call emergency hotline">⌕</a>
         <button onClick={() => setBookingOpen(true)} aria-label="Book appointment">+</button>
       </div>
 
